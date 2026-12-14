@@ -31,13 +31,8 @@ name: Unsloth audio.cpp prebuilt (full release)
 on:
   # Daily at 22:41 UTC, the same slot as unslothai/whisper.cpp. A run that finds
   # the newest aged upstream release already published skips every build job.
-  schedule:
-    - cron: '41 22 * * *'
-  # Fired by unslothai/llama.cpp after it publishes. Purely a wake-up: nothing
-  # from client_payload is read, the same resolve as the schedule runs, so a
-  # stale or forged payload cannot steer the build.
-  repository_dispatch:
-    types: [llama-published]
+  # SCRATCH DRY-RUN REPO: schedule and repository_dispatch removed so only a
+  # manual workflow_dispatch (publish=false) runs here.
   workflow_dispatch:
     inputs:
       upstream_tag:
